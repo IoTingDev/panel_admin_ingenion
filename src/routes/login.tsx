@@ -34,7 +34,7 @@ function Login() {
           <div>
             <Logo className="h-16" />
             <p className="mt-6 text-xs uppercase tracking-[0.2em] opacity-80">
-              Panel de administración
+              Panel de administración interno
             </p>
           </div>
           <div>
@@ -68,7 +68,7 @@ function Login() {
             }}
           >
             <div className="mb-8 lg:hidden">
-              <Logo fondo="tema" className="h-14" />
+              <Logo className="h-14" />
               <p className="mt-3 text-xs uppercase tracking-[0.2em] text-muted-foreground">
                 Panel de administración
               </p>

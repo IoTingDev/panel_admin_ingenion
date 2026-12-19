@@ -5,18 +5,16 @@ import { cn } from "@/lib/utils";
 import { API_MODE } from "@/lib/api";
 
 /**
- * Logo oficial del kit de marca (public/brand, SVG). `fondo` elige la tinta por contraste:
- * cian sobre fondo oscuro; con "tema", azul profundo en claro y cian en oscuro.
+ * Logo oficial del kit de marca (public/brand, SVG) en cian institucional. El manual solo
+ * autoriza cian, degradado y monocromos: no se recolorea.
  * Si el archivo no carga, muestra el nombre en texto.
  */
 export function Logo({
   className,
   variante = "horizontal",
-  fondo = "oscuro",
 }: {
   className?: string;
   variante?: "horizontal" | "simbolo";
-  fondo?: "oscuro" | "tema";
 }) {
   const [fallo, setFallo] = useState(false);
   if (fallo)
@@ -25,21 +23,13 @@ export function Logo({
         IoTing Dev
       </span>
     );
-  const img = (archivo: string, extra?: string) => (
+  return (
     <img
-      src={`/brand/${archivo}.svg`}
+      src={`/brand/ioting-${variante}-cian.svg`}
       alt="IoTing Dev"
-      className={cn("w-auto shrink-0 self-start", className, extra)}
+      className={cn("w-auto shrink-0 self-start", className)}
       onError={() => setFallo(true)}
     />
-  );
-  if (variante === "simbolo") return img("ioting-simbolo-cian");
-  if (fondo === "oscuro") return img("ioting-horizontal-cian");
-  return (
-    <>
-      {img("ioting-horizontal-azul", "dark:hidden")}
-      {img("ioting-horizontal-cian", "hidden dark:block")}
-    </>
   );
 }
 
