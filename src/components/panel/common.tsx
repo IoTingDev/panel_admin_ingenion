@@ -4,35 +4,42 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { API_MODE } from "@/lib/api";
 
-/** Logo local (public/brand). Si el archivo falta o no carga, muestra el nombre en texto. */
-export function Logo({ className }: { className?: string }) {
+/**
+ * Logo oficial del kit de marca (public/brand, SVG). `fondo` elige la tinta por contraste:
+ * cian sobre fondo oscuro; con "tema", azul profundo en claro y cian en oscuro.
+ * Si el archivo no carga, muestra el nombre en texto.
+ */
+export function Logo({
+  className,
+  variante = "horizontal",
+  fondo = "oscuro",
+}: {
+  className?: string;
+  variante?: "horizontal" | "simbolo";
+  fondo?: "oscuro" | "tema";
+}) {
   const [fallo, setFallo] = useState(false);
+  if (fallo)
+    return (
+      <span role="img" aria-label="IoTing Dev" className="shrink-0 text-sm font-bold">
+        IoTing Dev
+      </span>
+    );
+  const img = (archivo: string, extra?: string) => (
+    <img
+      src={`/brand/${archivo}.svg`}
+      alt="IoTing Dev"
+      className={cn("w-auto shrink-0 self-start", className, extra)}
+      onError={() => setFallo(true)}
+    />
+  );
+  if (variante === "simbolo") return img("ioting-simbolo-cian");
+  if (fondo === "oscuro") return img("ioting-horizontal-cian");
   return (
-    <div
-      className={cn(
-        "flex shrink-0 items-center justify-center rounded-lg bg-logo-surface p-1 shadow-soft",
-        className,
-      )}
-    >
-      {fallo ? (
-        <span
-          role="img"
-          aria-label="IoTing Dev"
-          className="text-center font-display text-[10px] font-bold leading-tight text-primary"
-        >
-          IoTing
-          <br />
-          Dev
-        </span>
-      ) : (
-        <img
-          src="/brand/ioting-logo.png"
-          alt="IoTing Dev"
-          className="h-full w-full object-contain"
-          onError={() => setFallo(true)}
-        />
-      )}
-    </div>
+    <>
+      {img("ioting-horizontal-azul", "dark:hidden")}
+      {img("ioting-horizontal-cian", "hidden dark:block")}
+    </>
   );
 }
 
