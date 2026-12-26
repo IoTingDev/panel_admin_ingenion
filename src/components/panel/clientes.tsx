@@ -125,7 +125,7 @@ export function ClientesView({ nuevo = false }: { nuevo?: boolean }) {
         />
       </div>
       <DataFrame footer={pg.footer}>
-        <table className="data-table">
+        <table className="data-table tabla-clientes">
           <thead>
             <tr>
               <th>
@@ -148,7 +148,7 @@ export function ClientesView({ nuevo = false }: { nuevo?: boolean }) {
                 <td>
                   <div className="flex items-center gap-3">
                     <IconBox icon={Building2} />
-                    <div>
+                    <div className="min-w-0 [overflow-wrap:anywhere]">
                       <Link
                         className="font-semibold hover:text-primary"
                         to="/clientes/$id"
