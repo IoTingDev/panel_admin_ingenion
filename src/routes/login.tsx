@@ -32,7 +32,7 @@ function Login() {
       <div className="grid min-h-screen lg:grid-cols-2">
         <section className="relative hidden flex-col justify-between bg-gradient-hero p-12 text-sidebar-accent-foreground lg:flex">
           <div>
-            <Logo className="h-16" />
+            <Logo tinta="blanco" className="h-16" />
             <p className="mt-6 text-xs uppercase tracking-[0.2em] opacity-80">
               Panel de administración interno
             </p>

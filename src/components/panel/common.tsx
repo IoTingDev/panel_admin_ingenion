@@ -5,16 +5,18 @@ import { cn } from "@/lib/utils";
 import { API_MODE } from "@/lib/api";
 
 /**
- * Logo oficial del kit de marca (public/brand, SVG) en cian institucional. El manual solo
- * autoriza cian, degradado y monocromos: no se recolorea.
+ * Logo oficial del kit de marca (public/brand, SVG). Cian institucional por defecto; "blanco"
+ * (monocromo oficial) sobre fondos azules oscuros. El manual no autoriza recolorearlo.
  * Si el archivo no carga, muestra el nombre en texto.
  */
 export function Logo({
   className,
   variante = "horizontal",
+  tinta = "cian",
 }: {
   className?: string;
   variante?: "horizontal" | "simbolo";
+  tinta?: "cian" | "blanco";
 }) {
   const [fallo, setFallo] = useState(false);
   if (fallo)
@@ -25,7 +27,7 @@ export function Logo({
     );
   return (
     <img
-      src={`/brand/ioting-${variante}-cian.svg`}
+      src={`/brand/ioting-${variante}-${tinta}.svg`}
       alt="IoTing Dev"
       className={cn("w-auto shrink-0 self-start", className)}
       onError={() => setFallo(true)}
