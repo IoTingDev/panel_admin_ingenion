@@ -4,6 +4,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Fuente de los títulos (kit de marca, licencia OFL en assets/fonts). Solo existe el peso Bold. */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/Montserrat_700Bold_latin.woff2") format("woff2");
+}
+
 /*
  * IoTing Dev design system. Brand: deep navy -> bright cyan gradient.
  * All colors in oklch, mapped to Tailwind utilities in @theme inline.
@@ -12,6 +21,7 @@
 @theme inline {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+  --font-title: "Montserrat", "Inter", ui-sans-serif, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -73,6 +83,8 @@
 
 :root {
   --radius: 0.75rem;
+  /* Acento corporativo del título: azul profundo sobre blanco, cian sobre oscuro. */
+  --title-accent: #2d519e;
   --background: oklch(0.992 0.002 247.8);
   --foreground: oklch(0.238 0.044 263.2);
   --card: oklch(1 0 0);
@@ -132,6 +144,7 @@
 }
 
 .dark {
+  --title-accent: #35a8e0;
   --background: oklch(0.179 0.03 263.4);
   --foreground: oklch(0.984 0.003 247.9);
   --card: oklch(0.209 0.036 263.4);
@@ -181,7 +194,7 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--primary);
+  color: var(--title-accent);
 }
 @utility code-id {
   font-family: var(--font-mono);
@@ -197,7 +210,7 @@
     font-family: var(--font-sans);
   }
   h1, h2, h3, h4 {
-    font-family: var(--font-display);
+    font-family: var(--font-title);
     letter-spacing: 0;
   }
   .compact td { padding-top: 0.35rem; padding-bottom: 0.35rem; }

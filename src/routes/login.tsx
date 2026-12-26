@@ -32,15 +32,13 @@ function Login() {
       <div className="grid min-h-screen lg:grid-cols-2">
         <section className="relative hidden flex-col justify-between bg-gradient-hero p-12 text-sidebar-accent-foreground lg:flex">
           <div>
-            <Logo className="h-16 w-16" />
+            <Logo tinta="blanco" className="h-16" />
             <p className="mt-6 text-xs uppercase tracking-[0.2em] opacity-80">
               Panel de administración interno
             </p>
           </div>
           <div>
-            <h1 className="font-display text-4xl font-bold leading-tight">
-              Control total de su operación IoT
-            </h1>
+            <h1 className="text-4xl font-bold leading-tight">Control total de su operación IoT</h1>
             <p className="mt-4 max-w-md text-sm opacity-80">
               Clientes, usuarios, proyectos e inventario de IoTing Dev en una sola consola privada.
             </p>
@@ -70,10 +68,13 @@ function Login() {
             }}
           >
             <div className="mb-8 lg:hidden">
-              <Logo className="h-14 w-14" />
+              <Logo className="h-14" />
+              <p className="mt-3 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                Panel de administración
+              </p>
             </div>
             <p className="eyebrow">Acceso</p>
-            <h2 className="mt-1 font-display text-2xl font-bold">Iniciar sesión</h2>
+            <h2 className="mt-1 text-2xl font-bold">Iniciar sesión</h2>
             {API_MODE === "api" ? (
               <>
                 <p className="mb-6 mt-2 text-sm text-muted-foreground">

@@ -116,18 +116,17 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         <div
           className={cn(
-            "flex h-24 items-center gap-3 border-b border-sidebar-border px-5",
-            collapsed && "justify-center px-3",
+            "flex h-24 flex-col justify-center gap-1.5 border-b border-sidebar-border px-5",
+            collapsed && "items-center px-3",
           )}
         >
-          <Logo className={cn("h-12 w-12", collapsed && "h-11 w-11")} />
-          {!collapsed && (
-            <div>
-              <p className="font-display text-2xl font-bold text-sidebar-accent-foreground">
-                IoTing<span className="text-sidebar-primary">.</span>
-              </p>
-              <p className="mt-1 text-[9px] uppercase tracking-[0.14em]">Panel de administración</p>
-            </div>
+          {collapsed ? (
+            <Logo variante="simbolo" className="h-11 self-center" />
+          ) : (
+            <>
+              <Logo className="h-12" />
+              <p className="text-[9px] uppercase tracking-[0.14em]">Panel de administración</p>
+            </>
           )}
         </div>
         <nav className="flex-1 space-y-7 px-3 py-7">
